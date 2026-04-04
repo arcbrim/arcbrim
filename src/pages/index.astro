@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entities = [
+  {
+    name: 'Arcbrim Builders',
+    logo: '/images/arcbrim-builders-banner.svg',
+    description: 'Purpose-built garage construction and renovation serving the Salt Lake City metro.',
+    url: 'https://arcbrimbuilders.com',
+    accentColor: '#2B4899',
+  },
+  {
+    name: 'Arcbrim Exotics',
+    logo: '/images/arcbrim-exotics-banner.svg',
+    description: 'A private brokerage for the acquisition and placement of exotic and luxury vehicles.',
+    url: 'https://arcbrimexotics.com',
+    accentColor: '#B89A5A',
+  },
+];
+---
+
+<BaseLayout>
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="wordmark">
+          <img src="/images/arcbrim-banner.svg" alt="Arcbrim" class="banner" />
+        </div>
+        <p class="tagline">A holding company for precision-built businesses.</p>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="container">
+      <div class="rule"></div>
+    </div>
+
+    <!-- Portfolio -->
+    <section class="portfolio">
+      <div class="container">
+        <p class="section-label">Portfolio</p>
+        <div class="grid">
+          {entities.map((entity) => (
+            <article class="card" style={`--accent: ${entity.accentColor}`}>
+              <div class="card-logo">
+                <img src={entity.logo} alt={entity.name} />
+              </div>
+              <div class="card-body">
+                <h2 class="card-name">{entity.name}</h2>
+                <p class="card-description">{entity.description}</p>
+                <a
+                  href={entity.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-link"
+                >
+                  Visit site
+                  <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="copyright">© {new Date().getFullYear()} Arcbrim LLC. All rights reserved.</p>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  main {
+    flex: 1;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+
+  /* Hero */
+  .hero {
+    padding: var(--section-padding) 0 clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .wordmark {
+    margin-bottom: 1.75rem;
+  }
+
+  .banner {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .tagline {
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    font-weight: 300;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+    padding-left: 0.125rem;
+  }
+
+  /* Rule */
+  .rule {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 0;
+  }
+
+  /* Portfolio */
+  .portfolio {
+    padding: clamp(2.5rem, 6vw, 4rem) 0 var(--section-padding);
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background-color: var(--color-border);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Card */
+  .card {
+    background-color: var(--color-bg);
+    padding: clamp(2rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: background-color 0.3s ease;
+    position: relative;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover {
+    background-color: var(--color-surface);
+  }
+
+  .card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .card-logo {
+    height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .card-logo img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    flex: 1;
+  }
+
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 400;
+    color: var(--color-charcoal);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .card-description {
+    font-size: 0.9rem;
+    color: var(--color-graphirte);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: auto;
+    padding-top: 0.5rem;
+    transition: gap 0.25s ease;
+  }
+
+  .card-link:hover {
+    gap: 0.875rem;
+  }
+
+  .arrow {
+    transition: transform 0.25s ease;
+  }
+
+  .card-link:hover .arrow {
+    transform: translateX(2px);
+  }
+
+  /* Footer */
+  footer {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .copyright {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+    font-weight: 300;
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .wordmark {
+      gap: 1rem;
+    }
+
+    .mark {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style>
